@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { LoginPage } from "../page/LoginPage.js";
 import { Home } from "../page/Home.js";
+import { CartPage } from "../page/CartPage.js";
 
 test.only("E2E test Using Page Object Model", async ({ page }) => {
   const loginPage = new LoginPage(page);
@@ -13,5 +14,11 @@ test.only("E2E test Using Page Object Model", async ({ page }) => {
   );
 
   const home = new Home(page);
-  home.addProductToCart("ZARA COAT 3");
+  await home.addProductToCart("ZARA COAT 3");
+  await expect(home.cartLabelNumber).toHaveText("1");
+  await home.cartButton.click();
+
+  const cartPage = new CartPage(page);
+  await cartPage.placeOrder();
+  await expect(page.locator(".title").first()).toHaveText("ZARA COAT 3");
 });
