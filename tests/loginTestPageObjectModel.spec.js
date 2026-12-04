@@ -1,24 +1,24 @@
 import { expect, test } from "@playwright/test";
-import { LoginPage } from "../page/LoginPage.js";
-import { Home } from "../page/Home.js";
-import { CartPage } from "../page/CartPage.js";
+import { PageObjectManager } from "../page/pageObjectManager.js";
+import { homePage } from "../assertions/assertionConfg.js";
 
 test.only("E2E test Using Page Object Model", async ({ page }) => {
-  const loginPage = new LoginPage(page);
+  const pageObjManager = new PageObjectManager(page);
+  const loginPage = pageObjManager.getLoginPage();
   await loginPage.openWebSite(process.env.LOGINPAGE_BASE_URL);
 
   await loginPage.login(process.env.USER_EMAIL, process.env.USER_PASSWORD);
 
   await expect(page.locator("a.blinkingText")).toContainText(
-    "🎯 I'll help you prepare for your next QA job — Explore the QA Career Accelerator.",
+    homePage.blinkingText,
   );
 
-  const home = new Home(page);
+  const home = pageObjManager.getHomePage();
   await home.addProductToCart("ZARA COAT 3");
   await expect(home.cartLabelNumber).toHaveText("1");
   await home.cartButton.click();
 
-  const cartPage = new CartPage(page);
+  const cartPage = pageObjManager.getCartPage();
   await cartPage.placeOrder();
   await expect(page.locator(".title").first()).toHaveText("ZARA COAT 3");
 });
