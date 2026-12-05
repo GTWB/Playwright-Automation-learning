@@ -13,13 +13,18 @@ export default defineConfig({
   expect: {
     timeout: 100_000,
   },
-  use: {
-    browserName: "chromium",
-    headless: false,
-    actionTimeout: 10 * 1000,
-    trace: "retain-on-failure", // Generate trace only if a test will fail
-    screenshot: "on",
-  },
+
+  projects: [
+    {
+      name: "chrome",
+      use: {
+        browserName: "chromium",
+        headless: false,
+        trace: "retain-on-failure",
+        screenshot: "only-on-failure",
+      },
+    },
+  ],
 
   reporter: "html",
 });

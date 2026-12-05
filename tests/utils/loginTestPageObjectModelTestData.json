@@ -1,4 +1,12 @@
-{
-  "email": "USER_EMAIL",
-  "password": "USER_PASSWORD"
-}
+[
+  {
+    "email": "USER_EMAIL",
+    "password": "USER_PASSWORD",
+    "product": "ZARA COAT 3"
+  },
+  {
+    "email": "EVENTHUB_GMAIL_USER_TEST_EMAIL",
+    "password": "EVENTHUB_GMAIL_USER_TEST_PSW",
+    "product": "ADIDAS ORIGINAL"
+  }
+]
