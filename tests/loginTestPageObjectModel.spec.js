@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { PageObjectManager } from "../page/pageObjectManager.js";
-import { assertionText } from "../assertions/assertionConfg.js";
+import { assertionText } from "../assertions/AssertionConfg.js";
 // Import data parametrization
 import data from "../tests/utils/loginTestPageObjectModelTestData.json";
 
@@ -31,6 +31,8 @@ for (const dataObj of data) {
 
     const cartPage = pageObjManager.getCartPage();
     await cartPage.placeOrder();
-    await expect(page.locator(".title").first()).toHaveText(dataObj.product);
+    await expect(page.locator(".title").first()).toHaveText(
+      dataObj.expectedProductTitle,
+    );
   });
 }
