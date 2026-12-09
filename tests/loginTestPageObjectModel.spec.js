@@ -6,7 +6,7 @@ import data from "../tests/utils/loginTestPageObjectModelTestData.json";
 
 // Using for loop to loop through all the json data
 for (const dataObj of data) {
-  test(`E2E test Using Page Object Model ${dataObj.product}`, async ({
+  test(`@POM E2E test Using Page Object Model ${dataObj.product}`, async ({
     page,
   }) => {
     const pageObjManager = new PageObjectManager(page);
