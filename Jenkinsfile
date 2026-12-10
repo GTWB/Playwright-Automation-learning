@@ -5,6 +5,12 @@ pipeline {
             args '--ipc=host'
         }
     }
+    environment{
+        USER_EMAIL = credentials('email-1')
+        EVENTHUB_GMAIL_USER_TEST_EMAIL = credentials('email-2')
+       USER_PASSWORD = credentials('psw-email-1')
+        EVENTHUB_GMAIL_USER_TEST_PSW = credentials('psw-email-2')
+    }
     stages {
         stage('Check environment') {
             steps {
@@ -12,5 +18,16 @@ pipeline {
                 sh 'ls /ms-playwright'
             }
         }
+        stage('Install dependencies'){
+            steps{
+                sh 'npm ci'
+            }
+        }
+        stage('Run Tests'){
+            steps{
+                sh 'npm run pageObjModel'
+            }
+        }
     }
+    
 }

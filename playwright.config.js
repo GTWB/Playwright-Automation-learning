@@ -21,7 +21,7 @@ export default defineConfig({
       name: "chrome",
       use: {
         browserName: "chromium",
-        headless: false,
+        headless: true,
         trace: "retain-on-failure",
         screenshot: "only-on-failure",
       },
