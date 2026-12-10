@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig } from "@playwright/test";
+import fs from "node:fs";
 
-// Load credentials from the local .env file (not committed)
-process.loadEnvFile(".env");
+fs.existsSync(".env")
+  ? process.loadEnvFile(".env") // Load credentials from the local .env file (not committed)
+  : null;
 
 /**
  * @see https://playwright.dev/docs/test-configuration
