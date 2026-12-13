@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "regression": "npx playwright test",
-    "pageObjModel": "npx playwright test --grep @POM"
+    "pageObjModel": "npx playwright test --grep @POM",
+    "pageObjModel_ts": "npx playwright test tests/loginTestPageObjectModel.spec.ts"
   },
   "keywords": [],
   "author": "",
