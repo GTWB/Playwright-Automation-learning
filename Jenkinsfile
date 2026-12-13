@@ -26,7 +26,7 @@ pipeline {
         }
         stage('Run Tests'){
             steps{
-                sh 'npm run pageObjModel'
+                sh 'npm run pageObjModel_ts'
             }
         }
     }
